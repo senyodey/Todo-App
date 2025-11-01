@@ -1,0 +1,90 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+  <div class="bg-white p-8 rounded-2xl shadow-md w-96">
+    <h2 class="text-2xl font-semibold text-center mb-6">Register</h2>
+
+    <!-- Error Message -->
+    @if (errorMessage) {
+      <p class="text-red-500 text-sm mb-3">
+        {{ errorMessage }}
+      </p>
+    }
+
+    <!-- Success Message -->
+    @if (successMessage) {
+      <p class="text-green-600 text-sm mb-3">
+        {{ successMessage }}
+      </p>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()" class="space-y-4">
+      <!-- Username -->
+      <div>
+        <input
+          type="text"
+          formControlName="username"
+          placeholder="Enter username"
+          class="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+        />
+        @if (username?.touched && username?.hasError('required')) {
+          <p class="text-red-500 text-sm mt-1">Username is required</p>
+        }
+      </div>
+
+      <!-- Password -->
+      <div>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Enter password"
+          class="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+        />
+        @if (password?.touched && password?.hasError('required')) {
+          <p class="text-red-500 text-sm mt-1">Password is required</p>
+        }
+        @if (password?.touched && password?.hasError('minlength')) {
+          <p class="text-red-500 text-sm mt-1">
+            Password must be at least 6 characters
+          </p>
+        }
+      </div>
+
+      <!-- Confirm Password -->
+      <div>
+        <input
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm password"
+          class="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+        />
+        @if (confirmPassword?.touched && confirmPassword?.hasError('required')) {
+          <p class="text-red-500 text-sm mt-1">Confirm Password is required</p>
+        }
+        @if (
+          confirmPassword?.touched &&
+          confirmPassword?.value &&
+          password?.value &&
+          confirmPassword?.value !== password?.value
+        ) {
+          <p class="text-red-500 text-sm mt-1">Passwords do not match</p>
+        }
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+      >
+        Register
+      </button>
+    </form>
+
+    <div class="text-center mt-4">
+      <p class="text-gray-600">
+        Already have an account?
+        <a routerLink="/login" class="text-blue-500 hover:underline">
+          Login
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
